@@ -7,6 +7,7 @@ en este archivo.
 
 ### Cambiado
 - El logotipo (`joseflix-request.svg`) pasa de la raíz del repositorio a `src/joseflix_request/assets/`, como en Bloguero y GnoMilestone: cambian las rutas del README, de `build-deb.sh` y de `pyproject.toml` (`package-data`). El «Acerca de» lo encuentra también al ejecutar desde el código fuente sin depender de la raíz.
+- **Documentos en doble idioma:** `CONTRIBUTING`, `PRIVACY`, `README`, `SECURITY` y `SUPPORT` pasan a ser un único fichero con español e inglés (como `CODE_OF_CONDUCT.md`) y desaparecen sus versiones `.en.md`. En el README, el logotipo y los badges van una sola vez.
 
 ## [1.1.0] - 2026-10-05
 
