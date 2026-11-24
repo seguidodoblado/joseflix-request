@@ -22,7 +22,7 @@ AUTHOR_EMAIL = "jose.antonio.seguido@gmail.com"
 REPO_URL = "https://github.com/seguidodoblado/joseflix-request"
 APPLICATION_ID = "io.github.seguidodoblado.JoseflixRequest"
 LANGUAGE_CODES = [None, "es", "en"]
-LOGO = Path(__file__).resolve().parents[3] / "joseflix-request.svg"   # solo al ejecutar desde el repositorio
+LOGO = Path(__file__).resolve().parents[1] / "assets" / "joseflix-request.svg"
 
 
 class Editor(Gtk.Dialog):

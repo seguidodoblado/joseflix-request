@@ -5,6 +5,9 @@ en este archivo.
 
 ## [Unreleased]
 
+### Cambiado
+- El logotipo (`joseflix-request.svg`) pasa de la raíz del repositorio a `src/joseflix_request/assets/`, como en Bloguero y GnoMilestone: cambian las rutas del README, de `build-deb.sh` y de `pyproject.toml` (`package-data`). El «Acerca de» lo encuentra también al ejecutar desde el código fuente sin depender de la raíz.
+
 ## [1.1.0] - 2026-10-05
 
 ### Añadido

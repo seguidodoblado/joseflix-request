@@ -23,7 +23,7 @@ cp -a "$base/src/joseflix_request" "$stage/usr/share/joseflix-request/"
 find "$stage/usr/share/joseflix-request" -type d -name __pycache__ -prune -exec rm -rf {} +
 cp "$base/debian/joseflix-request-launcher" "$stage/usr/bin/joseflix-request"
 cp "$base/debian/joseflix-request.desktop" "$stage/usr/share/applications/"
-cp "$base/joseflix-request.svg" "$stage/usr/share/icons/hicolor/scalable/apps/"
+cp "$base/src/joseflix_request/assets/joseflix-request.svg" "$stage/usr/share/icons/hicolor/scalable/apps/"
 cp "$base/debian/copyright" "$doc/copyright"
 gzip -9n -c "$base/debian/changelog" > "$doc/changelog.Debian.gz"
 # Páginas de manual (inglés en man1, español en es/man1); la versión se rellena aquí

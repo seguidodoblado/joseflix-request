@@ -1,7 +1,7 @@
 <p align="right"><a href="README.en.md">🇺🇸 English</a></p>
 
 <p align="center">
-  <img src="joseflix-request.svg" alt="Logotipo de Joseflix Request" width="128">
+  <img src="src/joseflix_request/assets/joseflix-request.svg" alt="Logotipo de Joseflix Request" width="128">
 </p>
 
 <h1 align="center">Joseflix Request</h1>
