@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+import pytest
+
 from joseflix_request import config
 
 
@@ -88,3 +90,15 @@ def test_restoring_replaces_the_database_after_saving_the_current_state(tmp_path
     config.restore_backup(old, db, backups)
     assert db.read_bytes() == b"antes"
     assert any(b.read_bytes() == b"despues" for b in config.list_backups(backups))   # copia de seguridad previa
+
+
+@pytest.mark.xfail(strict=True, reason="La copia previa a restaurar rota las antiguas y puede borrar la elegida")
+def test_restore_the_oldest_backup_when_the_folder_is_full(tmp_path):
+    db, backups = tmp_path / "db.sqlite3", tmp_path / "backups"
+    db.write_text("antiguo")
+    oldest = config.make_backup(db, backups)
+    for _index in range(config.BACKUPS_KEPT - 1):
+        config.make_backup(db, backups)
+    db.write_text("actual")
+    config.restore_backup(oldest, db, backups)
+    assert db.read_text() == "antiguo"
