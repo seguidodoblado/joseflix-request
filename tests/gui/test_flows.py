@@ -241,7 +241,7 @@ def test_create_rename_and_delete_requester(start):
     select_requester(dialog, "Eva")
     press(dialog_after(lambda: click(dialog, "Borrar")), Gtk.ResponseType.NO)
     assert app.store.requesters() == ["Eva", "Luis"]
-    select_requester(dialog, "Eva")   # tras cerrar la confirmación se pierde la selección
+    select_requester(dialog, "Eva")   # en Xvfb se pierde al cerrar la confirmación; en el escritorio real, no
     press(dialog_after(lambda: click(dialog, "Borrar")), Gtk.ResponseType.YES)
     assert app.store.requesters() == ["Luis"]
     assert rows(app)[0].data["requester"] == ""
