@@ -117,3 +117,12 @@ def test_opening_makes_a_backup_of_the_existing_database(tmp_path: Path):
     Store(path).db.close()
     Store(path).db.close()
     assert len(list((tmp_path / "backups").glob("joseflix-*.sqlite3"))) == 1   # la primera vez no había base
+
+
+@pytest.mark.xfail(strict=True, reason="Renombrar a un nombre que ya existe lanza IntegrityError y la interfaz no avisa")
+def test_rename_requester_to_an_existing_name(tmp_path):
+    store = Store(tmp_path / "db.sqlite3")
+    store.add_requester("Ana")
+    store.add_requester("Eva")
+    store.rename_requester("Ana", "Eva")
+    assert store.requesters() == ["Eva"]
