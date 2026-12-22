@@ -179,7 +179,6 @@ def test_open_download_link(start, monkeypatch):
     assert opened == ["https://example.invalid/fichero"]
 
 
-@pytest.mark.xfail(strict=True, reason="El título se mete sin escapar en el marcado de la cabecera de la ficha")
 def test_title_with_ampersand_in_the_editor(start):
     seed("Law & Order")
     app = start()

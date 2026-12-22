@@ -69,7 +69,9 @@ class Store:
         self.db.commit()
 
     def rename_requester(self, old: str, new: str) -> None:
-        self.db.execute("UPDATE requesters SET name=? WHERE name=?", (new, old))
+        """Si `new` ya existe, los dos peticionarios se fusionan en uno solo."""
+        self.db.execute("DELETE FROM requesters WHERE name=?", (old,))
+        self.db.execute("INSERT OR IGNORE INTO requesters(name) VALUES (?)", (new,))
         self.db.execute("UPDATE requests SET requester=? WHERE requester=?", (new, old))
         self.db.commit()
 

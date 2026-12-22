@@ -72,15 +72,24 @@ def sort_desc(path: Path | None = None) -> bool:
     return read_config(path).get("sort_desc") is True
 
 
-def make_backup(db: Path | None = None, backups_dir: Path | None = None, keep: int = BACKUPS_KEPT):
-    """Copia la base de datos a la carpeta de copias y conserva solo las `keep` últimas."""
+def make_backup(
+    db: Path | None = None,
+    backups_dir: Path | None = None,
+    keep: int = BACKUPS_KEPT,
+    protect: Path | None = None,
+):
+    """Copia la base de datos a la carpeta de copias y conserva solo las `keep` últimas.
+
+    `protect` nunca se borra, aunque sea la más antigua (p. ej. la copia que se va a restaurar).
+    """
     db, backups_dir = db or DB, backups_dir or BACKUPS_DIR
     if not db.exists():
         return None
     backups_dir.mkdir(parents=True, exist_ok=True)
     dest = backups_dir / f'joseflix-{datetime.now().astimezone().strftime("%Y%m%d-%H%M%S-%f")}.sqlite3'
     shutil.copy2(db, dest)
-    for old in sorted(backups_dir.glob("joseflix-*.sqlite3"))[:-keep]:
+    candidates = [b for b in sorted(backups_dir.glob("joseflix-*.sqlite3")) if b != protect]
+    for old in candidates[:-keep]:
         old.unlink()
     return dest
 
@@ -92,5 +101,5 @@ def list_backups(backups_dir: Path | None = None) -> list[Path]:
 def restore_backup(source: Path, db: Path | None = None, backups_dir: Path | None = None) -> None:
     """Sustituye la base de datos por una copia, guardando antes una copia del estado actual."""
     db = db or DB
-    make_backup(db, backups_dir)
+    make_backup(db, backups_dir, protect=source)
     shutil.copy2(source, db)
