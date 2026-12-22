@@ -5,12 +5,19 @@ en este archivo.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
 ### Añadido
 - Pruebas automáticas de la interfaz sobre la ventana real, aisladas (sin red, con servidor X, bus D-Bus y carpetas temporales propios), en un job de CI aparte del que depende también el CD.
 
 ### Cambiado
 - El logotipo (`joseflix-request.svg`) pasa de la raíz del repositorio a `src/joseflix_request/assets/`, como en Bloguero y GnoMilestone: cambian las rutas del README, de `build-deb.sh` y de `pyproject.toml` (`package-data`). El «Acerca de» lo encuentra también al ejecutar desde el código fuente sin depender de la raíz.
 - **Documentos en doble idioma:** `CONTRIBUTING`, `PRIVACY`, `README`, `SECURITY` y `SUPPORT` pasan a ser un único fichero con español e inglés (como `CODE_OF_CONDUCT.md`) y desaparecen sus versiones `.en.md`. En el README, el logotipo y los badges van una sola vez.
+
+### Corregido
+- Restaurar la copia de seguridad más antigua con la carpeta de copias llena ya no falla: la copia previa a restaurar ya no borra la copia elegida.
+- Renombrar un peticionario con un nombre que ya existe fusiona ambos en lugar de lanzar un error de integridad.
+- El título se escapa al construir el marcado de la cabecera de la ficha, así que un título con `&` (como «Law & Order») ya no la deja en blanco.
 
 ## [1.1.0] - 2026-10-05
 

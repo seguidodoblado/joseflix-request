@@ -1,3 +1,24 @@
+joseflix-request (1.1.1-1) noble; urgency=medium
+
+  * Restoring the oldest backup no longer fails when the backups folder
+    is full: the copy taken before restoring no longer deletes the one
+    being restored.
+  * Renaming a requester to a name that already exists now merges the
+    two instead of raising an integrity error.
+  * The title is escaped when building the request editor's heading
+    markup, so a title with "&" (e.g. "Law & Order") no longer leaves
+    it blank.
+  * Automated interface tests on the real window, isolated (no network,
+    own X server, D-Bus and temporary folders), in a separate CI job
+    that the CD also depends on.
+  * The logo moves from the repository root to
+    src/joseflix_request/assets/, as in Bloguero and GnoMilestone.
+  * CONTRIBUTING, PRIVACY, README, SECURITY and SUPPORT become single
+    bilingual files (Spanish and English), like CODE_OF_CONDUCT; the
+    separate .en.md files are removed.
+
+ -- José Antonio Seguido Doblado <jose.antonio.seguido@gmail.com>  Tue, 22 Dec 2026 18:44:50 +0100
+
 joseflix-request (1.1.0-1) noble; urgency=medium
 
   * Interface in Spanish and English with a language selector,
